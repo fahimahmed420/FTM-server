@@ -76,61 +76,6 @@ async function run() {
         });
 
 
-        // deleting personal task data
-        app.delete('/task/:id', async (req, res) => {
-            const { id } = req.params;
-            const { ObjectId } = require('mongodb');
-
-            if (!ObjectId.isValid(id)) {
-                return res.status(400).send({ error: 'Invalid ID' });
-            }
-
-            try {
-                const result = await taskCollection.deleteOne({ _id: new ObjectId(id) });
-                if (result.deletedCount === 1) {
-                    res.send({ success: true });
-                } else {
-                    res.status(404).send({ error: 'Task not found' });
-                }
-            } catch (err) {
-                console.error(err);
-                res.status(500).send({ error: 'Internal server error' });
-            }
-        });
-
-
-        // updating tasks
-        app.get('/task/:id', async (req, res) => {
-            const { id } = req.params;
-            const { ObjectId } = require('mongodb');
-            const task = await taskCollection.findOne({ _id: new ObjectId(id) });
-            res.send(task);
-        });
-
-        app.put('/task/:id', async (req, res) => {
-            const { id } = req.params;
-            const { ObjectId } = require('mongodb');
-            const updatedTask = req.body;
-
-            const result = await taskCollection.updateOne(
-                { _id: new ObjectId(id) },
-                { $set: updatedTask }
-            );
-            res.send(result);
-        });
-
-
-        // for bidding
-        app.post('/addTask/:id/bid', async (req, res) => {
-            const id = req.params.id;
-            const bid = req.body;
-            const result = await taskCollection.updateOne(
-                { _id: new ObjectId(id) },
-                { $push: { bids: bid } }
-            );
-            res.send(result);
-        });
-
 
 
 
