@@ -76,6 +76,29 @@ async function run() {
         });
 
 
+        // deleting personal task data
+        app.delete('/task/:id', async (req, res) => {
+            const { id } = req.params;
+            const { ObjectId } = require('mongodb');
+
+            if (!ObjectId.isValid(id)) {
+                return res.status(400).send({ error: 'Invalid ID' });
+            }
+
+            try {
+                const result = await taskCollection.deleteOne({ _id: new ObjectId(id) });
+                if (result.deletedCount === 1) {
+                    res.send({ success: true });
+                } else {
+                    res.status(404).send({ error: 'Task not found' });
+                }
+            } catch (err) {
+                console.error(err);
+                res.status(500).send({ error: 'Internal server error' });
+            }
+        });
+
+
 
 
 
