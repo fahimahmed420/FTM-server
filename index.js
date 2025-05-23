@@ -141,6 +141,31 @@ async function run() {
             res.send(result)
         })
 
+        // Get all bidders for a task
+        app.get('/tasks/:id/bidders', async (req, res) => {
+            const { id } = req.params;
+
+            if (!ObjectId.isValid(id)) {
+                return res.status(400).send({ error: 'Invalid task ID' });
+            }
+
+            try {
+                const task = await taskCollection.findOne({ _id: new ObjectId(id) });
+
+                if (!task) {
+                    return res.status(404).send({ error: 'Task not found' });
+                }
+
+                const bidders = task.bids || [];
+                res.send(bidders);
+            } catch (err) {
+                console.error(err);
+                res.status(500).send({ error: 'Internal server error' });
+            }
+        });
+
+
+
 
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
