@@ -132,6 +132,24 @@ async function run() {
         });
 
 
+        // GET 6 most recent deadline tasks
+        app.get('/recent-tasks', async (req, res) => {
+            try {
+                const tasks = await taskCollection
+                    .find()
+                    .sort({ deadline: 1 })
+                    .limit(6)
+                    .toArray();
+
+                res.send(tasks);
+            } catch (err) {
+                console.error(err);
+                res.status(500).send({ error: 'Failed to fetch recent tasks' });
+            }
+        });
+
+
+
 
 
         // FOR ADDING TASKS
