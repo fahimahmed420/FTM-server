@@ -99,6 +99,38 @@ async function run() {
         });
 
 
+        // updating tasks
+        app.get('/task/:id', async (req, res) => {
+            const { id } = req.params;
+            const { ObjectId } = require('mongodb');
+            const task = await taskCollection.findOne({ _id: new ObjectId(id) });
+            res.send(task);
+        });
+
+        app.put('/task/:id', async (req, res) => {
+            const { id } = req.params;
+            const { ObjectId } = require('mongodb');
+            const updatedTask = req.body;
+
+            const result = await taskCollection.updateOne(
+                { _id: new ObjectId(id) },
+                { $set: updatedTask }
+            );
+            res.send(result);
+        });
+
+
+        // for bidding
+        app.post('/addTask/:id/bid', async (req, res) => {
+            const id = req.params.id;
+            const bid = req.body;
+            const result = await taskCollection.updateOne(
+                { _id: new ObjectId(id) },
+                { $push: { bids: bid } }
+            );
+            res.send(result);
+        });
+
 
 
 
