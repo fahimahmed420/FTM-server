@@ -1,8 +1,16 @@
+<<<<<<< HEAD
 require('dotenv').config();
 const { MongoClient, ServerApiVersion } = require('mongodb');
 const express = require('express');
 const cors = require('cors');
 const app = express();
+=======
+const express = require('express');
+const cors = require('cors');
+const app = express();
+require('dotenv').config();
+const { MongoClient, ServerApiVersion } = require('mongodb');
+>>>>>>> 60f3902817e3ee90133480bfeb10307f8a33f8c3
 const port = process.env.PORT || 3000;
 const { ObjectId } = require('mongodb');
 
@@ -23,7 +31,11 @@ const client = new MongoClient(uri, {
 
 async function run() {
     try {
+<<<<<<< HEAD
         // Connect the client to the server
+=======
+        // Connect the client to the server	(optional starting in v4.7)
+>>>>>>> 60f3902817e3ee90133480bfeb10307f8a33f8c3
        
 
         const taskCollection = client.db('taskDB').collection('tasks')
